@@ -1,15 +1,15 @@
 # what_to_watch/opinions_app.py
 
 from datetime import datetime
-from flask import Flask
+from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from random import randrange
 
 app = Flask(__name__)
+app.json.ensure_ascii = False
+
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite3'
 db = SQLAlchemy(app)
-# Применять только символы из набора ASCII? Нет!
-app.json.ensure_ascii = False
 
 
 class Opinion(db.Model):
@@ -29,7 +29,7 @@ def index_view():
     print('offset=', offset_value)
     opinion = Opinion.query.offset(offset_value).first()
 
-    return opinion.text
+    return render_template('index.html', opinion=opinion)
 
 
 if __name__ == '__main__':
